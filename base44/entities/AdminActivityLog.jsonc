@@ -1,0 +1,96 @@
+{
+  "type": "object",
+  "name": "AdminActivityLog",
+  "description": "Audit trail of administrator actions in the portal.",
+  "properties": {
+    "admin_id": {
+      "type": "string",
+      "description": "Administrator user id."
+    },
+    "admin_name": {
+      "type": "string",
+      "description": "Administrator name."
+    },
+    "admin_email": {
+      "type": "string",
+      "description": "Administrator email."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "login",
+        "alert_created",
+        "alert_updated",
+        "alert_published",
+        "alert_deleted",
+        "alert_archived",
+        "complaint_assigned",
+        "complaint_status_changed",
+        "complaint_remark",
+        "ward_updated",
+        "department_updated",
+        "officer_updated",
+        "resident_updated",
+        "notification_sent",
+        "ai_knowledge_updated"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "yellow",
+        "purple",
+        "orange",
+        "gray",
+        "blue",
+        "blue",
+        "blue",
+        "blue",
+        "green",
+        "purple"
+      ],
+      "description": "Type of action performed."
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Affected record type."
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "Affected record id."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human readable description of the action."
+    }
+  },
+  "required": [
+    "admin_name",
+    "action",
+    "description"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

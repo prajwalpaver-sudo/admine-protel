@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "name": "AIInteraction",
+  "description": "A question asked to the resident AI assistant, logged for usage statistics and quality review.",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "What the resident asked."
+    },
+    "answer": {
+      "type": "string",
+      "description": "What the assistant answered."
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "kn"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "en",
+      "description": "Language of the conversation."
+    },
+    "ward_id": {
+      "type": "string",
+      "description": "Ward of the resident."
+    },
+    "resident_id": {
+      "type": "string",
+      "description": "Resident user id."
+    },
+    "answered": {
+      "type": "boolean",
+      "default": true,
+      "description": "False when the assistant had no verified information."
+    },
+    "feedback": {
+      "type": "string",
+      "enum": [
+        "helpful",
+        "not_helpful",
+        "none"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "none",
+      "description": "Resident feedback on the answer."
+    },
+    "feedback_comment": {
+      "type": "string",
+      "description": "Optional resident comment."
+    }
+  },
+  "required": [
+    "question"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "type": "object",
+  "name": "Alert",
+  "description": "A local public alert published by municipal administrators and delivered to residents of affected wards.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short alert headline."
+    },
+    "description": {
+      "type": "string",
+      "description": "Full alert details shown to residents."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "water_supply",
+        "electricity",
+        "traffic_road",
+        "public_transport",
+        "garbage_collection",
+        "weather",
+        "public_safety",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "orange",
+        "purple",
+        "green",
+        "pink",
+        "red",
+        "gray"
+      ],
+      "description": "Alert category."
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "emergency"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "orange",
+        "red"
+      ],
+      "default": "medium",
+      "description": "Severity level of the alert."
+    },
+    "ward_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wards affected by this alert."
+    },
+    "ward_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Denormalised ward names for display."
+    },
+    "start_date": {
+      "type": "string",
+      "description": "Start date and time of the alert."
+    },
+    "end_date": {
+      "type": "string",
+      "description": "Expected end date and time of the alert."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "default": "draft",
+      "description": "Draft, published to residents, or archived."
+    },
+    "image_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Supporting images."
+    },
+    "published_at": {
+      "type": "string",
+      "description": "When the alert was published."
+    },
+    "published_by_name": {
+      "type": "string",
+      "description": "Administrator who published the alert."
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of resident views recorded by the resident app."
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "severity"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

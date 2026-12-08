@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "name": "ComplaintUpdate",
+  "description": "Full internal history of a complaint: status changes, assignments, internal remarks and public updates.",
+  "properties": {
+    "complaint_id": {
+      "type": "string",
+      "description": "Related complaint id."
+    },
+    "complaint_code": {
+      "type": "string",
+      "description": "Related complaint reference."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "status_change",
+        "assignment",
+        "internal_remark",
+        "public_update",
+        "resolution"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "green",
+        "green"
+      ],
+      "description": "Kind of history entry."
+    },
+    "message": {
+      "type": "string",
+      "description": "Detail of the update."
+    },
+    "old_status": {
+      "type": "string",
+      "description": "Previous complaint status, if changed."
+    },
+    "new_status": {
+      "type": "string",
+      "description": "New complaint status, if changed."
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the update is also visible to the resident."
+    },
+    "photo_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Attached photographs."
+    },
+    "author_id": {
+      "type": "string",
+      "description": "Administrator user id."
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Administrator name."
+    }
+  },
+  "required": [
+    "complaint_id",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

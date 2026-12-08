@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "name": "AIKnowledge",
+  "description": "Verified public-service information and FAQs the resident AI assistant is allowed to answer from.",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "Resident question or topic."
+    },
+    "answer": {
+      "type": "string",
+      "description": "Verified official answer."
+    },
+    "category": {
+      "type": "string",
+      "description": "Topic group, e.g. Water supply, Certificates."
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "kn",
+        "both"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "default": "both",
+      "description": "Languages this entry is written for."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "draft",
+      "description": "Whether the assistant may use this entry."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Search keywords."
+    },
+    "updated_by_name": {
+      "type": "string",
+      "description": "Administrator who last edited the entry."
+    }
+  },
+  "required": [
+    "question",
+    "answer"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

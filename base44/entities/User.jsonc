@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "name": "User",
+  "description": "Application users. Administrators (role: admin) use this portal; residents (role: user) use the resident app.",
+  "properties": {
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number."
+    },
+    "ward_id": {
+      "type": "string",
+      "description": "Ward the resident belongs to."
+    },
+    "staff_role": {
+      "type": "string",
+      "enum": [
+        "super_admin",
+        "ward_admin",
+        "department_officer"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "description": "Administrative role inside the portal.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    },
+    "ward_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wards a ward administrator is responsible for.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    },
+    "department_id": {
+      "type": "string",
+      "description": "Department a department officer belongs to.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "active",
+      "description": "Resident account access status."
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

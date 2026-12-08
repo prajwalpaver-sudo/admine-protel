@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "name": "Department",
+  "description": "A municipal department that receives and resolves civic complaints.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Department name."
+    },
+    "code": {
+      "type": "string",
+      "description": "Short department code."
+    },
+    "description": {
+      "type": "string",
+      "description": "Responsibilities of the department."
+    },
+    "head_name": {
+      "type": "string",
+      "description": "Name of the department head."
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "Official contact email."
+    },
+    "contact_phone": {
+      "type": "string",
+      "description": "Official contact phone number."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active",
+      "description": "Whether the department is currently operational."
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "name": "Ward",
+  "description": "A municipal ward of the city, used to scope alerts, complaints and ward administrators.",
+  "properties": {
+    "ward_number": {
+      "type": "number",
+      "description": "Official ward number."
+    },
+    "name": {
+      "type": "string",
+      "description": "Ward name or locality."
+    },
+    "zone": {
+      "type": "string",
+      "description": "Administrative zone the ward belongs to."
+    },
+    "boundary_description": {
+      "type": "string",
+      "description": "Description of ward boundaries and key landmarks."
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Approximate centre latitude."
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Approximate centre longitude."
+    },
+    "population": {
+      "type": "number",
+      "description": "Approximate resident population."
+    },
+    "admin_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User ids of ward administrators assigned to this ward."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ],
+      "default": "active",
+      "description": "Whether the ward is currently active."
+    }
+  },
+  "required": [
+    "ward_number",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
